@@ -1,0 +1,448 @@
+/* =============================================
+   Expense Tracker — Main Stylesheet
+   ============================================= */
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f5f5f0;
+  color: #1a1a18;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: #1a1a18;
+  color: #f5f5f0;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+header h1 span {
+  color: #9FE1CB;
+}
+
+header .subtitle {
+  font-size: 13px;
+  color: #888780;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ---------- Top Bar (Month Selector + Export) ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.topbar label {
+  font-size: 13px;
+  color: #5F5E5A;
+  margin-right: 8px;
+}
+
+.topbar select {
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid #D3D1C7;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a18;
+  cursor: pointer;
+}
+
+.export-btn {
+  background: #1a1a18;
+  color: #f5f5f0;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.export-btn:hover {
+  background: #333;
+}
+
+/* ---------- Metric Cards ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.metric {
+  background: #fff;
+  border: 1px solid #E8E7E1;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.metric .lbl {
+  font-size: 12px;
+  color: #888780;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.metric .val {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1a1a18;
+}
+
+.metric .val.over { color: #A32D2D; }
+.metric .val.good { color: #0F6E56; }
+
+/* ---------- Budget Progress Bar ---------- */
+.budget-section {
+  background: #fff;
+  border: 1px solid #E8E7E1;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 1.5rem;
+}
+
+.budget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.budget-top .blbl {
+  font-size: 13px;
+  color: #5F5E5A;
+}
+
+.budget-top .bamt {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bar-track {
+  height: 8px;
+  background: #F1EFE8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.bar-fill.ok   { background: #1D9E75; }
+.bar-fill.warn { background: #BA7517; }
+.bar-fill.over { background: #E24B4A; }
+
+.budget-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #F1EFE8;
+}
+
+.budget-edit label {
+  font-size: 13px;
+  color: #888780;
+}
+
+.budget-edit input {
+  width: 120px;
+  padding: 6px 10px;
+  border: 1px solid #D3D1C7;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.budget-edit button {
+  padding: 6px 14px;
+  background: #1a1a18;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.budget-edit button:hover {
+  background: #333;
+}
+
+/* ---------- Card (shared wrapper) ---------- */
+.card {
+  background: #fff;
+  border: 1px solid #E8E7E1;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #888780;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+/* ---------- Add Expense Form ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  color: #888780;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #D3D1C7;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fafaf8;
+  color: #1a1a18;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #888;
+  background: #fff;
+}
+
+.add-btn {
+  background: #1D9E75;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  height: 38px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  background: #0F6E56;
+}
+
+/* ---------- Expense List ---------- */
+.list-header {
+  display: grid;
+  grid-template-columns: 1fr 90px 100px 90px 36px;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 11px;
+  color: #888780;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #F1EFE8;
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 1fr 90px 100px 90px 36px;
+  gap: 8px;
+  padding: 10px 14px;
+  align-items: center;
+  border-bottom: 1px solid #F1EFE8;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.exp-row:last-child { border-bottom: none; }
+.exp-row:hover      { background: #fafaf8; }
+
+.exp-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+}
+
+.exp-amount {
+  font-weight: 600;
+  text-align: right;
+}
+
+.exp-date {
+  color: #888780;
+  font-size: 12px;
+}
+
+.cat-badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #D3D1C7;
+  font-size: 18px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1;
+}
+
+.del-btn:hover {
+  color: #A32D2D;
+  background: #FCEBEB;
+}
+
+.empty {
+  padding: 2.5rem;
+  text-align: center;
+  color: #B4B2A9;
+  font-size: 14px;
+}
+
+/* ---------- Charts ---------- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.chart-card {
+  background: #fff;
+  border: 1px solid #E8E7E1;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.chart-card h3 {
+  font-size: 12px;
+  color: #888780;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 170px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #5F5E5A;
+}
+
+.leg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ---------- Toast Notification ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1a1a18;
+  color: #f5f5f0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .form-grid    { grid-template-columns: 1fr 1fr; }
+  .metrics      { grid-template-columns: 1fr; }
+  .charts-grid  { grid-template-columns: 1fr; }
+}
+
+/* ---------- Header User & Logout ---------- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.user-greeting {
+  font-size: 13px;
+  color: #9FE1CB;
+}
+
+.logout-btn {
+  font-size: 13px;
+  background: #A32D2D;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.logout-btn:hover { background: #7a1e1e; }

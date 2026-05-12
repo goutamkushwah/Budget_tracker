@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <h1>💰 Expense <span>Tracker</span></h1>
+  <div class="header-right">
+    <span class="user-greeting">👤 {{ user_name }}</span>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</header>
+
+<!-- ===== Main Container ===== -->
+<div class="container">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div>
+      <label for="monthSel">Viewing month:</label>
+      <select id="monthSel" onchange="render()"></select>
+    </div>
+    <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="lbl">Total Spent</div>
+      <div class="val" id="mTotal">₹0</div>
+    </div>
+    <div class="metric">
+      <div class="lbl">Monthly Budget</div>
+      <div class="val" id="mBudget">₹0</div>
+    </div>
+    <div class="metric">
+      <div class="lbl">Remaining</div>
+      <div class="val" id="mRemain">₹0</div>
+    </div>
+  </div>
+
+  <!-- Budget Progress Bar -->
+  <div class="budget-section">
+    <div class="budget-top">
+      <span class="blbl" id="barLabel">0% of budget used</span>
+      <span class="bamt" id="barAmt"></span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill ok" id="barFill" style="width: 0%"></div>
+    </div>
+    <div class="budget-edit">
+      <label for="budgetInput">Set budget: ₹</label>
+      <input type="number" id="budgetInput" placeholder="e.g. 20000" min="0" step="500">
+      <button onclick="saveBudget()">Save</button>
+    </div>
+  </div>
+
+  <!-- Add Expense Form -->
+  <div class="card">
+    <h2>Add Expense</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="expName">Description</label>
+        <input type="text" id="expName" placeholder="e.g. Groceries">
+      </div>
+      <div class="form-group">
+        <label for="expAmt">Amount (₹)</label>
+        <input type="number" id="expAmt" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <label for="expCat">Category</label>
+        <select id="expCat">
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Shopping</option>
+          <option>Health</option>
+          <option>Bills</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="expDate">Date</label>
+        <input type="date" id="expDate">
+      </div>
+      <button class="add-btn" onclick="addExpense()">+ Add</button>
+    </div>
+  </div>
+
+  <!-- Expense List -->
+  <div class="card" style="padding: 0">
+    <div style="padding: 14px 18px 0">
+      <h2 style="margin-bottom: 0">Expenses</h2>
+    </div>
+    <div class="list-header">
+      <span>Description</span>
+      <span>Category</span>
+      <span style="text-align: right">Amount</span>
+      <span>Date</span>
+      <span></span>
+    </div>
+    <div id="expList">
+      <div class="empty">No expenses this month yet.</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>By Category</h3>
+      <div class="chart-wrap">
+        <canvas id="pieChart"></canvas>
+      </div>
+      <div class="legend" id="pieLegend"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Daily Trend</h3>
+      <div class="chart-wrap">
+        <canvas id="lineChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

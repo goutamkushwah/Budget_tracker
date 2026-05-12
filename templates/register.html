@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-body">
+
+<div class="auth-card">
+
+  <div class="auth-logo">
+    <span class="auth-logo-icon">💰</span>
+    <h1>Expense <span>Tracker</span></h1>
+  </div>
+
+  <h2 class="auth-title">Create account</h2>
+  <p class="auth-sub">Start tracking your expenses today</p>
+
+  <div id="authMsg" class="form-msg" style="display:none"></div>
+
+  <div class="form-group">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="e.g. Name">
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="your@email.com">
+  </div>
+
+  <div class="form-group">
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" placeholder="e.g. 1234567890">
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password <span style="color:#888;font-weight:400">(min 6 characters)</span></label>
+    <input type="password" id="password" placeholder="••••••••">
+  </div>
+
+  <div class="form-group">
+    <label for="confirm">Confirm Password</label>
+    <input type="password" id="confirm" placeholder="••••••••">
+  </div>
+
+  <button class="auth-btn" id="registerBtn" onclick="doRegister()">Create Account</button>
+
+  <p class="auth-switch">
+    Already have an account? <a href="/login">Login here</a>
+  </p>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script>
+async function doRegister() {
+  const name     = document.getElementById('name').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const phone    = document.getElementById('phone').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm  = document.getElementById('confirm').value;
+
+  const result = await authRequest(
+    '/api/register',
+    { name, email, phone, password, confirm },
+    'registerBtn',
+    'Create Account'
+  );
+
+  if (result && result.success) {
+    showMsg('authMsg', result.message + ' Redirecting to login...', true);
+    setTimeout(() => window.location.href = '/login', 1500);
+  }
+}
+</script>
+</body>
+</html>
